@@ -1,16 +1,52 @@
-# React + Vite
+# Online Bank - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the frontend part of my online banking mini project. I built it using React and Vite.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Create a new bank account
+- Deposit and withdraw money
+- Transfer money between accounts
+- View all accounts with balance and KYC status
 
-## React Compiler
+## How to run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+First make sure the backend server is running, then:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+It will start on `http://localhost:5173`
+
+## Folder structure
+
+```
+src/
+  components/
+    CreateAccount.jsx
+    Deposit.jsx
+    Withdraw.jsx
+    Transfer.jsx
+    AccountList.jsx
+  App.jsx
+  api.js        <- all API calls are here
+  index.css
+```
+
+## Environment variable
+
+Create a `.env` file in the client folder:
+
+```
+VITE_API_URL=http://localhost:5000/api
+```
+
+For production (Vercel), set this to your Render backend URL.
+
+## Tech used
+
+- React
+- Vite
+- Vanilla CSS
