@@ -10,7 +10,19 @@ const app = express();
 const port = process.env.PORT || 5000;
 
 // middlewares
-app.use(cors());
+// allow requests from vercel frontend and local dev
+const corsOptions = {
+    origin: function (origin, callback) {
+        // allow vercel domains and localhost
+        if (!origin || origin.includes("vercel.app") || origin.includes("localhost")) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // routes
